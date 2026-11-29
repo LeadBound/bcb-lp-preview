@@ -415,10 +415,12 @@
     const txt = t(`היי מתן, ראיתי את הביתנים שבניתם לחברות ${SEC.he}.${s ? ' אנחנו מציגים ב-' + s.name + ' 2027.' : ''} אפשר לדבר?`,
       `Hi Matan, I saw the booths you built for ${SEC.en} companies.${s ? ' We are exhibiting at ' + s.name + ' 2027.' : ''} Can we talk?`);
     if (!WA) { toast(t('⚠️ טיוטה: מספר הוואטסאפ של מתן עוד לא הוכנס', "⚠️ Draft: Matan's WhatsApp number is not set yet")); return; }
+    try { if (window.LBT) window.LBT.wa({ show: s ? s.name + ' 2027' : '' }); } catch (e) { /* tracking never blocks WhatsApp */ }
     window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
   }));
 
-  /* ---- form (draft: validates and shows the thank-you state, sends nothing) ---- */
+  /* ---- form: validates, reports the fields to n8n (../_plot/track.js, POST body only), shows the thank-you state ---- */
+  const optText = el => (el && el.selectedIndex > 0 ? el.options[el.selectedIndex].textContent : '');
   const form = $('#lead');
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -429,6 +431,11 @@
     if (!email.value.trim() && !phone.value.trim()) { phone.closest('label').classList.add('err'); phone.focus(); return; }
     if (email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { email.closest('label').classList.add('err'); email.focus(); return; }
     state.company = form.company.value.trim();
+    const v = n => (form.elements[n] && form.elements[n].value || '').trim();
+    try {
+      if (window.LBT) window.LBT.submit({ name: v('name'), company: v('company'), role: v('role'), show: optText(fShow),
+        size: optText(fSize), phone: v('phone'), email: v('email'), ui_lang: document.documentElement.lang });
+    } catch (err) { /* tracking never blocks the thank-you */ }
     if (fShow.value && fShow.value !== 'other' && fShow.value !== state.show) setShow(fShow.value, true); else render();
     form.classList.add('sent');
     form.querySelector('.thanks').focus();

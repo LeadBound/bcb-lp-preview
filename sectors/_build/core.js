@@ -1,4 +1,5 @@
-/* BCB landing pages: shared data + HE/EN toggle + WhatsApp + form (draft, no backend). */
+/* BCB landing pages: shared data + HE/EN toggle + WhatsApp + form. The form and the WhatsApp button report to n8n
+ * through ../_build/track.js (window.LBT); the alerts go to WhatsApp from there. */
 (function () {
   // Per-sector data is written into each page by make_build.py (window.SECTOR). Photos live in ../img/.
   const S = window.SECTOR;
@@ -48,10 +49,12 @@
       ? `היי מתן, ראיתי את הביתנים שבניתם ${S.wa.he}.${showName ? ' אנחנו מציגים ב-' + showName + '.' : ''} אפשר לדבר?`
       : `Hi Matan, I saw the booths you built for ${S.wa.en}.${showName ? ' We are exhibiting at ' + showName + '.' : ''} Can we talk?`;
     if (!WA) { toast(l === 'he' ? '⚠️ טיוטה: מספר הוואטסאפ של מתן עוד לא הוכנס' : '⚠️ Draft: Matan\'s WhatsApp number is not set yet'); return; }
+    try { if (window.LBT) window.LBT.wa({ show: showName || '' }); } catch (e) { /* tracking never blocks WhatsApp */ }
     window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
   }
 
-  /* ---- form (draft: validates and shows the thank-you state, sends nothing) ---- */
+  /* ---- form: validates, reports the fields to n8n (track.js, POST body only), shows the thank-you state ---- */
+  const optText = sel => (sel && sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].textContent : '');
   function wireForm(form) {
     if (!form) return;
     form.addEventListener('submit', e => {
@@ -61,6 +64,11 @@
       if (bad.length) { bad.forEach(i => i.closest('label')?.classList.add('err')); bad[0].focus(); return; }
       const email = form.querySelector('[type=email]'), phone = form.querySelector('[type=tel]');
       if (email && phone && !email.value.trim() && !phone.value.trim()) { phone.closest('label').classList.add('err'); phone.focus(); return; }
+      const v = n => (form.elements[n] && form.elements[n].value || '').trim();
+      try {
+        if (window.LBT) window.LBT.submit({ name: v('name'), company: v('company'), role: v('role'), show: optText(form.elements.show),
+          size: optText(form.elements.size), phone: v('phone'), email: v('email'), ui_lang: document.documentElement.lang });
+      } catch (err) { /* tracking never blocks the thank-you */ }
       form.classList.add('sent');
       form.querySelector('.thanks')?.focus();
     });
