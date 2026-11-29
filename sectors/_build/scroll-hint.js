@@ -5,7 +5,7 @@
    Shared by both templates (build + plot). Copied into _build/ and _plot/ by the generators. */
 (function () {
   'use strict';
-  var IDLE_MS = 3200, MAX_SHOWS = 4, START_PX = 60;
+  var IDLE_MS = 2500, START_PX = 60;  // no cap: Niv 29.11 stalled after the 4th show and saw nothing
   var zones = [].slice.call(document.querySelectorAll('[data-hint-zone]'));
   var end = document.querySelector('[data-hint-end]');
   if (!zones.length) return;
@@ -13,12 +13,12 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.shint{position:fixed;left:16px;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;' +
+    '.shint{position:fixed;left:20px;z-index:60;display:flex;align-items:center;gap:10px;padding:12px 20px 12px 14px;' +
     'background:rgba(11,11,11,.88);color:#ededed;border:0;border-inline-start:3px solid #f0b429;border-radius:3px;' +
-    'font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45);' +
+    'font-family:inherit;font-weight:700;font-size:19px;line-height:1.2;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45);' +
     'opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .35s ease,transform .35s ease}' +
     '.shint.on{opacity:1;transform:none;pointer-events:auto}' +
-    '.shint svg{width:30px;height:30px;flex:none;fill:#f0b429}' +
+    '.shint svg{width:36px;height:36px;flex:none;fill:#f0b429}' +
     '.shint.on svg{animation:shintBob 1.1s ease-in-out infinite}' +
     '@keyframes shintBob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(6px)}}' +
     '@media (prefers-reduced-motion: reduce){.shint,.shint.on{transition:opacity .2s}.shint.on svg{animation:none}}' +
@@ -56,7 +56,7 @@
     b.style.bottom = (lift + 16) + 'px';
   }
 
-  var started = false, reachedEnd = false, shows = 0, timer = 0;
+  var started = false, reachedEnd = false, timer = 0;
   function hide() { b.classList.remove('on'); }
   function modalOpen() { return !!document.querySelector('dialog[open], [role="dialog"]:not([hidden])'); }
   function inZone() {
@@ -69,8 +69,8 @@
   }
   function stalled() {
     checkEnd();
-    if (!started || reachedEnd || shows >= MAX_SHOWS || modalOpen() || !inZone()) return;
-    place(); shows++; b.classList.add('on');
+    if (!started || reachedEnd || modalOpen() || !inZone()) return;
+    place(); b.classList.add('on');
   }
   function onScroll() {
     if (scrollY > START_PX) started = true;
