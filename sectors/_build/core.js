@@ -36,7 +36,7 @@
   }
 
   /* ---- WhatsApp (Matan's number is not known yet) ---- */
-  const WA = ''; // ⚠️ Matan's WhatsApp number, E.164 without "+", e.g. 9725XXXXXXXX
+  const WA = '972508680513'; // ⚠️ Matan's WhatsApp number, E.164 without "+", e.g. 9725XXXXXXXX
   function toast(msg) {
     let t = document.querySelector('.bcb-toast');
     if (!t) { t = document.createElement('div'); t.className = 'bcb-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }

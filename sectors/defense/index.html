@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+Hebrew:wdth,wght@62.5..100,400..900&display=swap">
-<link rel="stylesheet" href="../_plot/scrollcraft.css?v=202611291359">
-<link rel="stylesheet" href="../_plot/plot.css?v=202611291359">
+<link rel="stylesheet" href="../_plot/scrollcraft.css?v=202611291426">
+<link rel="stylesheet" href="../_plot/plot.css?v=202611291426">
 </head>
 <body>
 
@@ -31,7 +31,7 @@
 <main id="top">
 
   <!-- ACT 1 · the hall. A tilted floor rises into the plan you operate. -->
-  <section class="act-hall" data-sc-act="pin" data-sc-span="2" id="hall" aria-labelledby="h1">
+  <section class="act-hall" data-sc-act="pin" data-sc-span="2" id="hall" aria-labelledby="h1" data-hint-zone>
     <div data-sc-stage class="hall-stage">
       <div class="far" aria-hidden="true"><img src="../img/ausa-2026-iai-1-s.webp" alt=""></div>
 
@@ -64,7 +64,7 @@
   </section>
 
   <!-- ACT 2 · signature: one taped space opens into its booth. -->
-  <section class="act-open" data-sc-act="pin" data-sc-span="2.6" id="open" aria-labelledby="h2-open">
+  <section class="act-open" data-sc-act="pin" data-sc-span="2.6" id="open" aria-labelledby="h2-open" data-hint-zone>
     <div data-sc-stage class="open-stage">
       <div class="op-frame" id="op-frame">
         <div class="op-media" id="op-media"></div>
@@ -92,7 +92,7 @@
   </section>
 
   <!-- ACT 3 · flying low over the lit hall. -->
-  <section class="act-fly" data-sc-act="pin" data-sc-span="2.4" id="fly" aria-labelledby="h2-fly">
+  <section class="act-fly" data-sc-act="pin" data-sc-span="2.4" id="fly" aria-labelledby="h2-fly" data-hint-zone>
     <div data-sc-stage class="fly-stage">
       <div class="fly-wrap">
         <div class="hall hall--wide hall--lit" id="fly-plan" data-hall="fly"></div>
@@ -117,7 +117,7 @@
   </section>
 
   <!-- ACT 5 · PEAK. Your space, taped out, with the form inside. -->
-  <section class="act-offer" data-sc-act="flow" id="offer" aria-labelledby="h2-offer">
+  <section class="act-offer" data-sc-act="flow" id="offer" data-hint-end aria-labelledby="h2-offer">
     <div class="nb" id="nb" aria-hidden="true"></div>
     <div class="yours" id="yours">
       <i class="yt yt--1" aria-hidden="true"></i>
@@ -198,9 +198,10 @@
 
 <p class="draft"><span class="he">טיוטה פנימית לשיחה עם BCB. שמות הלקוחות ממתינים לאישור, הטופס לא שולח.</span><span class="en">Internal draft for the BCB conversation. Client names await approval; the form does not send.</span></p>
 
-<script src="../_plot/scrollcraft.js?v=202611291359"></script>
+<script src="../_plot/scrollcraft.js?v=202611291426"></script>
 <script>window.__sc = ScrollCraft.mount(document.body);</script>
-<script src="data.js?v=202611291359"></script>
-<script src="../_plot/plot.js?v=202611291359"></script>
+<script src="data.js?v=202611291426"></script>
+<script src="../_plot/plot.js?v=202611291426"></script>
+<script src="../_plot/scroll-hint.js?v=202611291426"></script>
 </body>
 </html>

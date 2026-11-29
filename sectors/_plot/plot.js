@@ -404,7 +404,7 @@
   document.querySelectorAll('.lang-toggle button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
   /* ---- WhatsApp (Matan's number is not known yet) ---- */
-  const WA = ''; // ⚠️ Matan's WhatsApp number, E.164 without "+"
+  const WA = '972508680513'; // ⚠️ Matan's WhatsApp number, E.164 without "+"
   function toast(msg) {
     let el = document.querySelector('.bcb-toast');
     if (!el) { el = document.createElement('div'); el.className = 'bcb-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
