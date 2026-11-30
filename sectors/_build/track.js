@@ -113,8 +113,10 @@
     for (var k in (o || {})) { var v = String(o[k] == null ? '' : o[k]).trim().slice(0, 80); if (v) r[k] = v; }
     return r;
   }
+  // No fake input here: a real click or submit already brought a trusted pointerdown / touchstart / keydown, and a
+  // scanner's scripted click must reach n8n without one (n8n judges a lone wa_click on exactly that).
   window.LBT = {
-    submit: function (fields) { moved(); once('form_submit', clean(fields)); },
-    wa: function (extra) { moved(); once('wa_click', clean(extra)); },
+    submit: function (fields) { once('form_submit', clean(fields)); },
+    wa: function (extra) { once('wa_click', clean(extra)); },
   };
 })();

@@ -157,6 +157,17 @@
     tape.style.top = '';
     const minTop = heroCopy.offsetTop + heroCopy.offsetHeight + (portrait ? 18 : 26);
     if (tape.offsetTop < minTop) tape.style.top = minTop + 'px';
+    placeGhostCap();
+  }
+  // Ilan 29.11 (phone, Safari bars eating the height): the "After:" caption landed on top of the scroll invitation.
+  // Keep it just above the invitation; if there is no room between the panel and the invitation either, drop it.
+  function placeGhostCap() {
+    ghostCap.style.top = ''; ghostCap.style.visibility = '';
+    const gap = portrait ? 8 : 12, capH = ghostCap.offsetHeight;
+    if (ghostCap.offsetTop + capH + gap <= invite.offsetTop) return;
+    const top = invite.offsetTop - capH - gap;
+    if (top < tape.offsetTop + tape.offsetHeight + gap) { ghostCap.style.visibility = 'hidden'; return; }
+    ghostCap.style.top = top + 'px';
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeTape);
   document.addEventListener('bcb:lang', () => requestAnimationFrame(placeTape));

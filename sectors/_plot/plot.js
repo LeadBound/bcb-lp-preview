@@ -125,7 +125,7 @@
     // the date range never breaks across lines (it split mid-range at 360px)
     const dt = `<bdi class="nw" dir="ltr">${ts.label}</bdi>`;
     setHTML('when', t(`${ts.name} 2027, ${ts.he}: ${dt}.`, `${ts.name} 2027, ${ts.en}: ${dt}.`));
-    setHTML('left', `<em>${monthsWords(monthsTo(ts.start))}.</em> ${t('השטח שלכם עוד ריק.', 'Your space is still empty.')}`);
+    setHTML('left', `<em>${monthsWords(monthsTo(ts.start))}.</em> ${t('השטח שלכם עדיין ריק?', 'Is your space still empty?')}`);
     // the peak
     const label = state.company ? `${state.company}, ${s ? showName + ' 2027' : '2027'}` : (s ? t(`השטח שלכם, ${showName} 2027`, `Your space, ${showName} 2027`) : t('השטח שלכם, 2027', 'Your space, 2027'));
     setText('tag', label);
